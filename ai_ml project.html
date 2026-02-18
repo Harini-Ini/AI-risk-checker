@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Health Risk Checker</title>
+<style>
+body{
+    font-family: Arial;
+    background:#f2f7ff;
+    text-align:center;
+}
+.container{
+    width:400px;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h2{
+    color:#2c3e50;
+}
+input{
+    width:90%;
+    padding:8px;
+    margin:8px;
+}
+button{
+    padding:10px 20px;
+    background:#3498db;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#2980b9;
+}
+.result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>AI Health Risk Checker</h2>
+<p>Check your Diabetes Risk (Educational Purpose)</p>
+
+<input type="number" id="age" placeholder="Age"><br>
+<input type="number" id="bmi" placeholder="BMI"><br>
+<input type="number" id="glucose" placeholder="Glucose Level"><br>
+<input type="number" id="bp" placeholder="Blood Pressure"><br>
+
+<button onclick="predict()">Check Risk</button>
+
+<div class="result" id="output"></div>
+</div>
+
+<script>
+// Simple Logistic Regression Model (pre-trained weights)
+function sigmoid(x){
+    return 1/(1+Math.exp(-x));
+}
+
+function predict(){
+    let age = parseFloat(document.getElementById("age").value);
+    let bmi = parseFloat(document.getElementById("bmi").value);
+    let glucose = parseFloat(document.getElementById("glucose").value);
+    let bp = parseFloat(document.getElementById("bp").value);
+
+    if(isNaN(age) || isNaN(bmi) || isNaN(glucose) || isNaN(bp)){
+        document.getElementById("output").innerHTML = "Please enter all values";
+        return;
+    }
+
+    // Pre-trained weights (example)
+    let w_age = 0.02;
+    let w_bmi = 0.03;
+    let w_glucose = 0.04;
+    let w_bp = 0.015;
+    let bias = -5;
+
+    // Logistic Regression Calculation
+    let z = (age*w_age) + (bmi*w_bmi) + (glucose*w_glucose) + (bp*w_bp) + bias;
+    let probability = sigmoid(z);
+
+    if(probability > 0.5){
+        document.getElementById("output").innerHTML =
+        "⚠ High Risk (" + (probability*100).toFixed(2) + "%) - Please consult a doctor";
+        document.getElementById("output").style.color = "red";
+    }else{
+        document.getElementById("output").innerHTML =
+        "✔ Low Risk (" + (probability*100).toFixed(2) + "%)";
+        document.getElementById("output").style.color = "green";
+    }
+}
+</script>
+
+</body>
+</html>
